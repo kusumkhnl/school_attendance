@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  // output   = "../generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+model Student {
+  id          Int          @id @default(autoincrement())
+  fullName    String
+  email       String       @unique
+  phone       String?
+  rollNumber  String       @unique
+  semester    Int
+  section     String
+
+  attendances Attendance[]
+
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Teacher {
+  id          Int          @id @default(autoincrement())
+  fullName    String
+  email       String       @unique
+  phone       String?
+  department  String
+
+  attendances Attendance[]
+
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Course {
+  id          Int          @id @default(autoincrement())
+  courseName  String
+  courseCode  String       @unique
+  creditHour  Int
+
+  attendances Attendance[]
+
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Attendance {
+  id Int @id @default(autoincrement())
+  studentId        Int
+  teacherId        Int
+  courseId         Int
+  attendanceDate   DateTime
+  status           String
+  remarks          String?
+  student          Student           @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  teacher          Teacher           @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  course           Course            @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  @@unique([studentId, courseId, attendanceDate])
+}

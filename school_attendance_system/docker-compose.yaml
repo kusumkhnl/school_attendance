@@ -1,0 +1,18 @@
+version : "3.8"
+services:
+  postgres:
+    image: postgres:latest
+    container_name: "school_attendance_db"
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_HOST: ${POSTGRES_HOST}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+    ports:
+      # - "5442:5432"
+      # - computer_port: container_port
+      - "${POSTGRES_PORT}:5432"
+
